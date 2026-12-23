@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <meta name="description" content="Учебный кабинет покупателя. Ход обработки заявки, позиции и скачивание счёта.">
+  <title>Заявка покупателя · Контур поставки</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Контур поставки — основной сценарий">
+        <img src="./assets/mark.svg" width="36" height="36" alt="">
+        <span>Контур поставки <small>Кабинет покупателя</small></span>
+      </a>
+      <label class="scenario" for="scenario">
+        <span>Демо-сценарий</span>
+        <select id="scenario" disabled>
+          <option value="received">Заявка получена</option>
+          <option value="matching" selected>Подбор товаров</option>
+          <option value="ready">Предложение готово</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <noscript><style>#load-message { display: none; }</style><p class="load-message">Для просмотра заявки включите JavaScript. <a href="./materials/invoice-demo.pdf" download>Скачать учебный счёт</a></p></noscript>
+    <p id="load-message" class="load-message" role="status">Загружаем заявку…</p>
+    <div id="order" hidden>
+      <div class="page-heading">
+        <div>
+          <h1 id="order-title"></h1>
+          <a class="payer-link" href="#payer" id="payer-link"></a>
+        </div>
+        <span class="pill status" id="stage-badge"></span>
+      </div>
+
+      <div class="overview">
+        <section class="panel journey" aria-labelledby="journey-title">
+          <h2 id="journey-title">Ход обработки</h2>
+          <ol class="steps" id="steps"></ol>
+          <div class="next" id="next">
+            <span class="next-icon" id="next-icon" aria-hidden="true"></span>
+            <div>
+              <p class="next-title" id="next-title"></p>
+              <p class="next-copy" id="next-copy"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="invoice" id="invoice" aria-labelledby="invoice-title">
+          <div class="invoice-top">
+            <h2 id="invoice-title">Счёт и стоимость</h2>
+            <span class="invoice-icon" id="invoice-icon" aria-hidden="true"></span>
+          </div>
+          <p class="amount" id="amount"></p>
+          <p class="amount-note" id="amount-note"></p>
+          <dl class="payment"><dt>Оплата</dt><dd id="payment"></dd></dl>
+          <a class="download" id="download" download></a>
+          <p class="invoice-note" id="invoice-note"></p>
+        </section>
+      </div>
+
+      <section class="positions" id="positions" aria-labelledby="positions-title">
+        <div class="section-head">
+          <div>
+            <h2 id="positions-title">Позиции заявки <span class="counter" id="counter"></span></h2>
+            <p id="positions-copy"></p>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Показать позиции"></div>
+        </div>
+        <p id="filter-summary" class="sr-only" role="status"></p>
+        <div class="panel table-panel">
+          <table role="table" aria-labelledby="positions-title">
+            <colgroup><col class="col-num"><col class="col-client"><col class="col-supplier"><col class="col-qty"><col class="col-price"><col class="col-total"><col class="col-eta"></colgroup>
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col">№</th><th scope="col">Ваша позиция</th><th scope="col">Товар поставщика</th><th scope="col">Кол-во</th><th scope="col">Цена за ед.</th><th scope="col">Сумма</th><th scope="col">Отгрузка</th></tr>
+            </thead>
+            <tbody role="rowgroup" id="lines"></tbody>
+          </table>
+          <div class="table-foot">
+            <span id="table-total-label"></span>
+            <strong id="table-total"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel payer" id="payer" aria-labelledby="payer-title">
+        <div>
+          <h2 id="payer-title">Реквизиты плательщика</h2>
+          <p id="payer-name"></p>
+          <p class="muted">Учебные реквизиты</p>
+        </div>
+        <dl id="payer-details"></dl>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">Контур поставки <span>Демонстрационный кабинет</span></footer>
+</body>
+</html>
